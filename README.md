@@ -97,27 +97,40 @@ Pydantic schema validation enforces field bounds and state codes at `/predict`, 
 
 ```text
 olist-delay-predictor/
-├── app.py                      # Streamlit frontend client (port 8501)
-├── compose.yaml                # Docker Compose setup for PostgreSQL 16 & pgAdmin 4
-├── requirements.txt            # Python dependencies
-├── .env.example                # Environment variable template
+├── .venv/                          # Local Python virtual environment (gitignored)
+├── assets/                         # Screenshots for README
+│   ├── streamlit_high_risk.png
+│   ├── streamlit_on_time.png
+│   └── fastapi_docs.png
 ├── data/
-│   └── raw/                    # Raw Olist CSV tables (mounted into pgAdmin)
-├── models/                     # Serialized model artifacts (*.joblib gitignored)
-├── notebooks/                  # Exploratory data analysis notebooks
+│   └── raw/                        # Raw Olist CSV tables (mounted into pgAdmin)
+├── models/
+│   ├── .gitkeep
+│   └── xgb_delay_predictor.joblib  # Serialized pipeline & threshold (gitignored)
+├── notebooks/
+│   └── 01_orders_eda.ipynb         # Exploratory data analysis notebook
 ├── sql/
-│   ├── 01_schema.sql           # Relational table definitions
-│   ├── 02_eda_order_overview.sql
-│   ├── 03_feature_discovery.sql
-│   └── 04_products_eda.sql
+│   ├── 01_schema.sql               # Relational table definitions
+│   ├── 02_eda_order_overview.sql   # Order volume & delivery status queries
+│   ├── 03_feature_discovery.sql    # Delay rate & feature exploration queries
+│   └── 04_products_eda.sql         # Product weight & dimension queries
 ├── src/
-│   ├── api.py                  # FastAPI REST service (/health, /predict)
-│   ├── config.py               # Environment configuration loader
-│   ├── db.py                   # SQLAlchemy PostgreSQL engine
-│   ├── ingest.py               # SQL joins across orders, customers, items, products, sellers
-│   ├── features.py             # Leak-free checkout feature engineering & chronological split
-│   └── train.py                # Model training, validation sweeps, test eval & joblib export
-└── tests/
+│   ├── __init__.py
+│   ├── api.py                      # FastAPI REST service (/health, /predict)
+│   ├── config.py                   # Environment configuration loader
+│   ├── db.py                       # SQLAlchemy PostgreSQL engine
+│   ├── ingest.py                   # SQL joins across orders, customers, items, products, sellers
+│   ├── features.py                 # Leak-free checkout feature engineering & chronological split
+│   └── train.py                    # Model training, validation sweeps, test eval & joblib export
+├── tests/
+│   └── __init__.py
+├── .env                            # Local database credentials (gitignored)
+├── .env.example                    # Environment variable template
+├── .gitignore
+├── app.py                          # Streamlit frontend client (port 8501)
+├── compose.yaml                    # Docker Compose setup for PostgreSQL 16 & pgAdmin 4
+├── README.md
+└── requirements.txt                # Python dependencies
 ```
 
 ---
